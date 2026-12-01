@@ -1,0 +1,68 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pifagor Snow 1.0.0\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Enable"
+msgstr "Включить"
+
+msgid "Show snow on the site"
+msgstr "Показывать снег на сайте"
+
+msgid "Amount"
+msgstr "Количество"
+
+msgid "Few"
+msgstr "Мало"
+
+msgid "Medium"
+msgstr "Средне"
+
+msgid "Many"
+msgstr "Много"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "x, 1 = standard"
+msgstr "x, 1 = обычный"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "Color"
+msgstr "Цвет"
+
+msgid "Cursor"
+msgstr "Курсор"
+
+msgid "Flakes move away from the cursor and finger"
+msgstr "Снежинки разлетаются от курсора и пальца"
+
+msgid "Start delay"
+msgstr "Задержка старта"
+
+msgid "seconds after the page has loaded"
+msgstr "секунд после загрузки страницы"
+
+msgid "Phones"
+msgstr "Телефоны"
+
+msgid "Do not show on screens narrower than 768 px"
+msgstr "Не показывать на экранах уже 768 px"
+
+msgid "If the site uses a page cache, clear it after saving."
+msgstr "Если на сайте кеш страниц, очистите его после сохранения."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Light snow over the site: one canvas, no libraries, about 1.6 KB gzip, starts after the page has loaded. Clicks pass through."
+msgstr "Лёгкий снег поверх сайта: один canvas без библиотек, около 1,6 КБ gzip, стартует после загрузки страницы. Клики проходят насквозь."
+
+msgid "Pifagor Studio"
+msgstr "Pifagor Studio"
