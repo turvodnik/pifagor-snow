@@ -34,9 +34,6 @@ msgstr "x, 1 = обычный"
 msgid "Speed"
 msgstr "Скорость"
 
-msgid "Color"
-msgstr "Цвет"
-
 msgid "Cursor"
 msgstr "Курсор"
 
@@ -66,3 +63,36 @@ msgstr "Лёгкий снег поверх сайта: один canvas без б
 
 msgid "Pifagor Studio"
 msgstr "Pifagor Studio"
+
+msgid "White"
+msgstr "Белый"
+
+msgid "Ice blue"
+msgstr "Ледяной голубой"
+
+msgid "Silver"
+msgstr "Серебристый"
+
+msgid "Lavender"
+msgstr "Лавандовый"
+
+msgid "Flake color"
+msgstr "Цвет снежинок"
+
+msgid "Outline color"
+msgstr "Цвет контура"
+
+msgid "Soft shadow around flakes: makes them visible on white"
+msgstr "Мягкая тень вокруг снежинок: делает их видимыми на белом"
+
+msgid "Outline opacity"
+msgstr "Прозрачность контура"
+
+msgid "0 - no outline, 1 - solid"
+msgstr "0 - без контура, 1 - плотный"
+
+msgid "Light site"
+msgstr "Светлый сайт"
+
+msgid "For a white or light site: ice-blue flakes instead of white and a stronger soft outline"
+msgstr "Для белого или светлого сайта: ледяные голубые снежинки вместо белых и более заметный мягкий контур"

@@ -1,7 +1,7 @@
 /* Pifagor Snow - snow over the page on one canvas, no libraries.
-   PHP replaces the global placeholder PFSNOW_CFG with settings JSON {n, k, s, v, c, m, t, p}.
+   PHP replaces the global placeholder PFSNOW_CFG with settings JSON {n, k, s, v, c, h, b, m, t, p}.
      n - max flakes, k - density factor, s - size factor, v - speed factor,
-     c - color, m - react to pointer (1/0), t - extra start delay (ms), p - hide on phones (1/0).
+     c - flake color, h - shadow (outline) color rgba, b - shadow blur px, m - react to pointer (1/0), t - extra start delay (ms), p - hide on phones (1/0).
    Zero impact on loading: starts after `load` + requestIdleCallback (fallback setTimeout),
    pointer-events: none, pauses in hidden tabs, skipped with prefers-reduced-motion and Save-Data,
    flake count by screen area with a cap, DPR not above 2. */
@@ -22,14 +22,14 @@
 		d.body.appendChild(c);
 
 		var W, H, R, flakes = [], mx = -1e4, my = -1e4, run = 1, last = 0, coarse = mm('(pointer: coarse)').matches;
-		/* Sprites are drawn once: 3 six-pointed crystals and a soft dot.
-		   A faint lilac shadow keeps white flakes visible on light backgrounds too. */
+		/* Sprites are drawn once with the chosen color: 3 six-pointed crystals and a soft dot.
+		   The shadow (outline) keeps light flakes visible on light backgrounds; colors cost nothing per frame. */
 		function sprite(draw) {
 			var e = d.createElement('canvas'), q = e.getContext('2d');
 			e.width = e.height = 64;
 			q.translate(32, 32);
-			q.shadowColor = 'rgba(80,70,130,0.35)';
-			q.shadowBlur = 3;
+			q.shadowColor = o.h;
+			q.shadowBlur = o.b;
 			q.strokeStyle = q.fillStyle = o.c;
 			q.lineCap = 'round';
 			draw(q);
@@ -50,7 +50,7 @@
 				q.beginPath(); q.arc(0, 0, v === 1 ? 4 : 3, 0, 6.2832); q.fill();
 			});
 		}
-		var dot = sprite(function (q) { q.shadowBlur = 4; q.beginPath(); q.arc(0, 0, 18, 0, 6.2832); q.fill(); });
+		var dot = sprite(function (q) { q.shadowBlur = o.b + 1; q.beginPath(); q.arc(0, 0, 18, 0, 6.2832); q.fill(); });
 		var cr = [crystal(0), crystal(1), crystal(2)];
 		function size() {
 			R = Math.min(w.devicePixelRatio || 1, 2);
