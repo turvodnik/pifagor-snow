@@ -1,0 +1,55 @@
+# Каждый push в main: если версии из pifagor-snow.php ещё нет в Releases -
+# собрать zip (build.sh) и выпустить релиз vX.Y.Z.
+# Последняя версия всегда по одной ссылке:
+# https://github.com/turvodnik/pifagor-snow/releases/latest/download/pifagor-snow.zip
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Версия из заголовка плагина
+        id: v
+        run: |
+          VERSION=$(sed -n 's/^ \* Version: *\([0-9][0-9.]*\).*/\1/p' pifagor-snow.php | head -1)
+          [ -n "$VERSION" ] || { echo "нет Version в pifagor-snow.php"; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Релиз v$VERSION уже есть - пропускаю"
+            echo "exists=1" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: actions/setup-node@v4
+        if: steps.v.outputs.exists != '1'
+        with:
+          node-version: 22
+
+      - name: Сборка
+        if: steps.v.outputs.exists != '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gettext zip php-cli >/dev/null
+          ./build.sh
+          cp dist/pifagor-snow.zip "dist/pifagor-snow-${{ steps.v.outputs.version }}.zip"
+
+      - name: Релиз
+        if: steps.v.outputs.exists != '1'
+        run: |
+          gh release create "v${{ steps.v.outputs.version }}" \
+            dist/pifagor-snow.zip "dist/pifagor-snow-${{ steps.v.outputs.version }}.zip" \
+            --target "$GITHUB_SHA" --title "v${{ steps.v.outputs.version }}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
