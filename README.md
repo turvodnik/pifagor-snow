@@ -2,9 +2,15 @@
 
 Лёгкий снег поверх сайта WordPress: один canvas без библиотек, 3,2 КБ скрипта (1,6 КБ gzip), стартует после загрузки страницы, клики проходят насквозь.
 
+## Скачать
+
+Последняя версия всегда здесь: https://github.com/turvodnik/pifagor-snow/releases/latest/download/pifagor-snow.zip
+
+Релиз собирается сам (`.github/workflows/release.yml`): после push в `main`, если версии из заголовка `pifagor-snow.php` ещё нет в Releases, GitHub Actions запускает `build.sh` и выпускает `vX.Y.Z` с `pifagor-snow.zip` (постоянное имя для ссылки выше) и `pifagor-snow-X.Y.Z.zip`. Чтобы выпустить новую версию, достаточно поднять `Version` и смержить в `main`.
+
 ## Установка
 
-1. Собрать архив: `./build.sh` -> `dist/pifagor-snow.zip` (нужны Node.js для terser и gettext для `msgfmt`).
+1. Скачать zip по ссылке выше или собрать самому: `./build.sh` -> `dist/pifagor-snow.zip` (нужны Node.js для terser и gettext для `msgfmt`).
 2. На сайте: «Плагины» -> «Добавить новый» -> «Загрузить плагин» -> выбрать `pifagor-snow.zip` -> «Установить» -> «Активировать».
 3. Снег включается сразу. Настройки: «Настройки» -> «Pifagor Snow».
 4. Если на сайте кеш страниц - очистить после активации и после смены настроек.
