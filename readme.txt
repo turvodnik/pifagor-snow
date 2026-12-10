@@ -4,7 +4,7 @@ Tags: snow, winter, christmas, new year, effect
 Requires at least: 5.7
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,11 @@ Settings: Settings -> Pifagor Snow. Enable, amount, size, speed, flake color (co
 Deleting the plugin removes its only option (`pfsnow`) on every site of a network. Nothing else is stored.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: every switch back to the tab added one more animation loop (after 4 switches snow was drawn 5 times per frame). Now exactly one frame is ever queued.
+* White flakes are visible on white: every flake gets a thin crisp outline in the outline color (plus the soft shadow), grains get a soft halo. On dark backgrounds the look is unchanged. Outline opacity 0 turns it off.
+* Outline color is written with a dot on any server locale (PHP 7.4).
 
 = 1.1.0 =
 * Flake color: WordPress color picker and presets with light and dark previews.
