@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Pifagor Snow
  * Description:       Light snow over the site: one canvas, no libraries, about 1.6 KB gzip, starts after the page has loaded. Clicks pass through.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 5.7
  * Requires PHP:      7.4
  * Author:            Pifagor Studio
@@ -53,7 +53,8 @@ function pfsnow_look( $o ) {
 		$b = 2.5;
 	}
 	$rgb = array_map( 'hexdec', str_split( strlen( $h ) === 4 ? $h[1] . $h[1] . $h[2] . $h[2] . $h[3] . $h[3] : substr( $h, 1 ), 2 ) );
-	return array( $c, sprintf( 'rgba(%d,%d,%d,%s)', $rgb[0], $rgb[1], $rgb[2], round( $a, 2 ) ), $b );
+	// %F, not %s: PHP 7.4 casts floats with the server locale ("0,35" under ru_RU), which breaks the CSS color.
+	return array( $c, sprintf( 'rgba(%d,%d,%d,%.2F)', $rgb[0], $rgb[1], $rgb[2], max( 0, min( 1, $a ) ) ), $b );
 }
 
 function pfsnow_opts() {
@@ -124,7 +125,7 @@ function pfsnow_admin_init() {
 		'size'   => array( __( 'Size', 'pifagor-snow' ), 'number', array( 0.5, 2, 0.1, __( 'x, 1 = standard', 'pifagor-snow' ) ) ),
 		'speed'  => array( __( 'Speed', 'pifagor-snow' ), 'number', array( 0.3, 3, 0.1, __( 'x, 1 = standard', 'pifagor-snow' ) ) ),
 		'color'  => array( __( 'Flake color', 'pifagor-snow' ), 'color', '' ),
-		'shadow' => array( __( 'Outline color', 'pifagor-snow' ), 'shadow', __( 'Soft shadow around flakes: makes them visible on white', 'pifagor-snow' ) ),
+		'shadow' => array( __( 'Outline color', 'pifagor-snow' ), 'shadow', __( 'Thin outline and soft shadow around flakes: makes them visible on white', 'pifagor-snow' ) ),
 		'alpha'  => array( __( 'Outline opacity', 'pifagor-snow' ), 'number', array( 0, 1, 0.05, __( '0 - no outline, 1 - solid', 'pifagor-snow' ) ) ),
 		'light'  => array( __( 'Light site', 'pifagor-snow' ), 'check', __( 'For a white or light site: ice-blue flakes instead of white and a stronger soft outline', 'pifagor-snow' ) ),
 		'mouse'  => array( __( 'Cursor', 'pifagor-snow' ), 'check', __( 'Flakes move away from the cursor and finger', 'pifagor-snow' ) ),
@@ -173,7 +174,8 @@ function pfsnow_field( $a ) {
 
 /** Small flake preview on a light or dark tile (static SVG, admin only). */
 function pfsnow_flake( $c, $h, $bg ) {
-	return sprintf( '<span class="pfsnow-tile" style="background:%3$s"><svg width="20" height="20" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5" stroke="%1$s" stroke-width="2" stroke-linecap="round" style="filter:drop-shadow(0 0 1.5px %2$s)"/></svg></span>', esc_attr( $c ), esc_attr( $h ), esc_attr( $bg ) );
+	$d = 'M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5';
+	return sprintf( '<span class="pfsnow-tile" style="background:%3$s"><svg width="20" height="20" viewBox="-13 -13 26 26" aria-hidden="true" fill="none" stroke-linecap="round"><path d="%4$s" stroke="%2$s" stroke-width="3.6" style="filter:drop-shadow(0 0 1.5px %2$s)"/><path d="%4$s" stroke="%1$s" stroke-width="2"/></svg></span>', esc_attr( $c ), esc_attr( $h ), esc_attr( $bg ), $d );
 }
 
 function pfsnow_sanitize( $in ) {

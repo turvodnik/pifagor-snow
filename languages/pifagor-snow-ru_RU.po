@@ -82,8 +82,8 @@ msgstr "Цвет снежинок"
 msgid "Outline color"
 msgstr "Цвет контура"
 
-msgid "Soft shadow around flakes: makes them visible on white"
-msgstr "Мягкая тень вокруг снежинок: делает их видимыми на белом"
+msgid "Thin outline and soft shadow around flakes: makes them visible on white"
+msgstr "Тонкий контур и мягкая тень вокруг снежинок: делают их видимыми на белом"
 
 msgid "Outline opacity"
 msgstr "Прозрачность контура"

@@ -21,36 +21,50 @@
 		c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity 2s';
 		d.body.appendChild(c);
 
-		var W, H, R, flakes = [], mx = -1e4, my = -1e4, run = 1, last = 0, coarse = mm('(pointer: coarse)').matches;
-		/* Sprites are drawn once with the chosen color: 3 six-pointed crystals and a soft dot.
-		   The shadow (outline) keeps light flakes visible on light backgrounds; colors cost nothing per frame. */
-		function sprite(draw) {
+		var W, H, R, flakes = [], mx = -1e4, my = -1e4, raf = 0, last = 0, coarse = mm('(pointer: coarse)').matches;
+		/* Sprites are drawn once with the chosen colors: 3 six-pointed crystals and a soft dot.
+		   Each shape is drawn twice: first wider in the outline color (a thin crisp rim plus a soft shadow),
+		   then in the flake color on top. The rim is what keeps white flakes visible on white
+		   (product photos, light cards); on dark backgrounds it merges with the page. Costs nothing per frame. */
+		function sprite(shape) {
 			var e = d.createElement('canvas'), q = e.getContext('2d');
 			e.width = e.height = 64;
 			q.translate(32, 32);
+			q.lineCap = q.lineJoin = 'round';
 			q.shadowColor = o.h;
 			q.shadowBlur = o.b;
+			q.strokeStyle = q.fillStyle = o.h;
+			shape(q, RIM);
+			q.shadowColor = 'transparent';
 			q.strokeStyle = q.fillStyle = o.c;
-			q.lineCap = 'round';
-			draw(q);
+			shape(q, 0);
 			return e;
 		}
+		/* One path per pass, stroked once: overlapping arms do not darken the translucent rim. */
 		function crystal(v) {
-			return sprite(function (q) {
-				q.lineWidth = v === 2 ? 3 : 2.4;
+			return sprite(function (q, r) {
+				q.lineWidth = (v === 2 ? 3 : 2.4) + r;
+				q.beginPath();
 				for (var i = 0; i < 6; i++) {
 					q.rotate(1.0472);
-					q.beginPath();
 					q.moveTo(0, 0); q.lineTo(0, -26);
 					if (v === 0) { q.moveTo(0, -10); q.lineTo(-7, -16); q.moveTo(0, -10); q.lineTo(7, -16); q.moveTo(0, -18); q.lineTo(-5, -23); q.moveTo(0, -18); q.lineTo(5, -23); }
 					if (v === 1) { q.moveTo(0, -14); q.lineTo(-9, -19); q.moveTo(0, -14); q.lineTo(9, -19); }
 					if (v === 2) { q.moveTo(-5, -20); q.lineTo(0, -15); q.lineTo(5, -20); }
-					q.stroke();
 				}
-				q.beginPath(); q.arc(0, 0, v === 1 ? 4 : 3, 0, 6.2832); q.fill();
+				q.stroke();
+				q.beginPath(); q.arc(0, 0, (v === 1 ? 4 : 3) + r / 2, 0, 6.2832); q.fill();
 			});
 		}
-		var dot = sprite(function (q) { q.shadowBlur = o.b + 1; q.beginPath(); q.arc(0, 0, 18, 0, 6.2832); q.fill(); });
+		var RIM = 4;
+		/* Grains: only the soft shadow, no crisp rim (the circle itself is drawn off the sprite and only
+		   its shadow lands here), so small dots read as soft snow, not as rings. */
+		var dot = sprite(function (q, r) {
+			q.beginPath();
+			if (r) { q.shadowBlur = o.b + 5; q.shadowOffsetX = -200; q.arc(200, 0, 15 + r, 0, 6.2832); }
+			else { q.shadowOffsetX = 0; q.arc(0, 0, 15, 0, 6.2832); }
+			q.fill();
+		});
 		var cr = [crystal(0), crystal(1), crystal(2)];
 		function size() {
 			R = Math.min(w.devicePixelRatio || 1, 2);
@@ -72,8 +86,12 @@
 				dx: 0, dy: 0
 			};
 		}
+		/* Exactly one frame is ever queued: a hidden tab keeps its pending callback and runs it on return,
+		   so scheduling another one on visibilitychange would add a second loop (one more per tab switch). */
+		function loop() { if (!raf) raf = w.requestAnimationFrame(tick); }
 		function tick(t) {
-			if (!run) return;
+			raf = 0;
+			if (d.hidden) return;
 			var dt = last ? Math.min((t - last) / 16.7, 3) : 1;
 			last = t;
 			x.setTransform(R, 0, 0, R, 0, 0);
@@ -97,7 +115,7 @@
 				x.setTransform(co, si, -si, co, f.x * R, f.y * R);
 				x.drawImage(f.img, -f.s, -f.s, f.s * 2, f.s * 2);
 			}
-			w.requestAnimationFrame(tick);
+			loop();
 		}
 		function off() { mx = my = -1e4; }
 		size();
@@ -109,10 +127,11 @@
 			w.addEventListener('blur', off);
 		}
 		d.addEventListener('visibilitychange', function () {
-			run = !d.hidden;
-			if (run) { last = 0; w.requestAnimationFrame(tick); }
+			if (d.hidden) { w.cancelAnimationFrame(raf); raf = 0; }
+			else { last = 0; loop(); }
 		});
-		w.requestAnimationFrame(function (t) { c.style.opacity = '1'; tick(t); });
+		w.requestAnimationFrame(function () { c.style.opacity = '1'; });
+		loop();
 	}
 	function later() {
 		setTimeout(function () {
