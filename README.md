@@ -4,9 +4,9 @@
 
 ## Скачать
 
-Последняя версия всегда здесь: https://github.com/turvodnik/pifagor-snow/releases/latest/download/pifagor-snow.zip
+Последняя версия всегда здесь: https://github.com/turvodnik/pifagor-snow/releases/latest - в релизе один файл `pifagor-snow-X.Y.Z.zip`.
 
-Релиз собирается сам (`.github/workflows/release.yml`): после push в `main`, если версии из заголовка `pifagor-snow.php` ещё нет в Releases, GitHub Actions запускает `build.sh` и выпускает `vX.Y.Z` с `pifagor-snow.zip` (постоянное имя для ссылки выше) и `pifagor-snow-X.Y.Z.zip`. Чтобы выпустить новую версию, достаточно поднять `Version` и смержить в `main`.
+Релиз собирается сам (`.github/workflows/release.yml`): после push в `main`, если версии из заголовка `pifagor-snow.php` ещё нет в Releases, GitHub Actions запускает `build.sh` и выпускает `vX.Y.Z` с `pifagor-snow-X.Y.Z.zip`. Чтобы выпустить новую версию, достаточно поднять `Version` и смержить в `main`. Имя zip с версией на установку не влияет: папка плагина внутри всегда `pifagor-snow/`.
 
 ## Установка
 
