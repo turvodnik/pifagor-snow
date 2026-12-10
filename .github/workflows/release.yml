@@ -1,7 +1,7 @@
 # Каждый push в main: если версии из pifagor-snow.php ещё нет в Releases -
-# собрать zip (build.sh) и выпустить релиз vX.Y.Z.
-# Последняя версия всегда по одной ссылке:
-# https://github.com/turvodnik/pifagor-snow/releases/latest/download/pifagor-snow.zip
+# собрать zip (build.sh) и выпустить релиз vX.Y.Z с одним файлом pifagor-snow-X.Y.Z.zip.
+# Последний релиз всегда по одной ссылке:
+# https://github.com/turvodnik/pifagor-snow/releases/latest
 name: Release
 
 on:
@@ -43,13 +43,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq gettext zip php-cli >/dev/null
           ./build.sh
-          cp dist/pifagor-snow.zip "dist/pifagor-snow-${{ steps.v.outputs.version }}.zip"
+          mv dist/pifagor-snow.zip "dist/pifagor-snow-${{ steps.v.outputs.version }}.zip"
 
       - name: Релиз
         if: steps.v.outputs.exists != '1'
         run: |
           gh release create "v${{ steps.v.outputs.version }}" \
-            dist/pifagor-snow.zip "dist/pifagor-snow-${{ steps.v.outputs.version }}.zip" \
+            "dist/pifagor-snow-${{ steps.v.outputs.version }}.zip" \
             --target "$GITHUB_SHA" --title "v${{ steps.v.outputs.version }}" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
